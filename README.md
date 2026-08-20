@@ -140,7 +140,7 @@ Business logic lives in `src/transformations.py` as **pure functions** (DataFram
 ```bash
 cd clinvar-lakehouse
 pip install -r requirements.txt
-pytest -v          # 26 tests
+python -m pytest -v          # 26 tests
 ```
 
 The tests cover edge cases such as clinical-significance rule ordering (ensuring `Pathogenic/Likely pathogenic` is not misclassified as `Pathogenic`) and the one-to-many explode that underpins the N:N bridge.
