@@ -1,0 +1,5 @@
+# Dependencies for local development and testing.
+# On Databricks, PySpark ships with the runtime — these versions are for running
+# the tests outside the cluster.
+pyspark>=3.5
+pytest>=8.0
