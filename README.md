@@ -180,3 +180,4 @@ clinvar-lakehouse/
 - [ ] Power BI dashboard
 
 ---
+![tests](https://github.com/GregorioVitor/clinvar_lakehouse/actions/workflows/tests.yml/badge.svg)
