@@ -9,6 +9,7 @@ Run with:
     pytest -v
 """
 
+import os
 import sys
 from pathlib import Path
 
@@ -35,17 +36,36 @@ from src.transformations import (  # noqa: E402
 
 @pytest.fixture(scope="session")
 def spark():
-    """Local SparkSession shared across the whole test session."""
-    session = (
-        SparkSession.builder
-        .master("local[1]")
-        .appName("clinvar-tests")
-        .config("spark.sql.shuffle.partitions", "1")
-        .config("spark.ui.enabled", "false")
-        .getOrCreate()
-    )
+    """SparkSession shared across the whole test session.
+
+    Works in three environments:
+    - Databricks notebook: reuses the active session.
+    - Databricks (subprocess / Spark Connect): builds a session that picks up the
+      SPARK_REMOTE from the environment (no local master forced).
+    - Laptop / CI: no Spark Connect present, so a local session is created.
+    """
+    active = SparkSession.getActiveSession()
+    if active is not None:
+        yield active
+        return
+
+    builder = SparkSession.builder.appName("clinvar-tests")
+
+    # Only force a local master when there is NO Spark Connect in the environment.
+    # Forcing local[1] together with SPARK_REMOTE raises CANNOT_CONFIGURE_SPARK_CONNECT_MASTER.
+    if "SPARK_REMOTE" not in os.environ:
+        builder = (
+            builder
+            .master("local[1]")
+            .config("spark.sql.shuffle.partitions", "1")
+            .config("spark.ui.enabled", "false")
+        )
+
+    session = builder.getOrCreate()
     yield session
-    session.stop()
+    # Do not stop a Connect session we did not fully own; only stop a local one.
+    if "SPARK_REMOTE" not in os.environ:
+        session.stop()
 
 
 # ---------------------------------------------------------------------------
