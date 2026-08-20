@@ -1,4 +1,5 @@
 # ClinVar Variant Lakehouse
+![tests](https://github.com/GregorioVitor/clinvar_lakehouse/actions/workflows/tests.yml/badge.svg)
 
 End-to-end data pipeline over the [ClinVar](https://www.ncbi.nlm.nih.gov/clinvar/) (NCBI) dataset, built on **Azure Databricks** with a **medallion architecture** (bronze → silver → gold) and a final layer modeled as a **data warehouse** (star schema with a bridge table) ready for BI.
 
@@ -180,4 +181,4 @@ clinvar-lakehouse/
 - [ ] Power BI dashboard
 
 ---
-![tests](https://github.com/GregorioVitor/clinvar_lakehouse/actions/workflows/tests.yml/badge.svg)
+
